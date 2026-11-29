@@ -1,5 +1,12 @@
 # MT Anuncios
 
+[![Licencia: GPL v3 o posterior](https://img.shields.io/github/license/MasterTutoriales/mt-anuncios)](LICENSE)
+[![WordPress 6.2+, probado hasta 7.1](https://img.shields.io/badge/WordPress-6.2%2B%20%C2%B7%20probado%207.1-21759B?logo=wordpress&logoColor=white)](https://wordpress.org/download/)
+[![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/supported-versions.php)
+[![Quality Gate (SonarQube Cloud)](https://sonarcloud.io/api/project_badges/measure?project=MasterTutoriales_mt-anuncios&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=MasterTutoriales_mt-anuncios)
+[![Seguridad (SonarQube Cloud)](https://sonarcloud.io/api/project_badges/measure?project=MasterTutoriales_mt-anuncios&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=MasterTutoriales_mt-anuncios)
+[![Último cambio](https://img.shields.io/github/last-commit/MasterTutoriales/mt-anuncios)](https://github.com/MasterTutoriales/mt-anuncios/commits/main)
+
 Plugin de WordPress de [MasterTutoriales](https://mastertutoriales.com). Versión **2.4.2**.
 
 Coloca hasta tres anuncios de Google AdSense en cada entrada (antes del texto, dentro del texto y al final), siempre con etiqueta, con espacio reservado y carga diferida. Permite elegir qué usuarios reciben anuncios y sirve el archivo `/ads.txt`.
