@@ -1,6 +1,6 @@
 # MT Anuncios
 
-Plugin de WordPress de [MasterTutoriales](https://mastertutoriales.com). Versión **2.4.1**.
+Plugin de WordPress de [MasterTutoriales](https://mastertutoriales.com). Versión **2.4.2**.
 
 Coloca hasta tres anuncios de Google AdSense en cada entrada (antes del texto, dentro del texto y al final), siempre con etiqueta, con espacio reservado y carga diferida. Permite elegir qué usuarios reciben anuncios y sirve el archivo `/ads.txt`.
 

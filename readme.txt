@@ -3,7 +3,7 @@ Tags: adsense, ads, ads.txt, shortcode, advertising
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.4.1
+Stable tag: 2.4.2
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -41,6 +41,10 @@ This plugin loads Google AdSense on the public pages where ads are shown, so tha
 By default, deleting the plugin keeps its settings for a future reinstall. To delete every trace, tick "Al eliminar el plugin, borrar todos sus datos" at the end of the settings page before deleting the plugin. This removes the settings (including the ads.txt content) and the per-post "No ads" checkbox. Deactivating or updating the plugin never deletes data.
 
 == Changelog ==
+
+= 2.4.2 =
+* Code quality fixes from SonarQube Cloud (no security issues).
+* Full GPL-3.0-or-later notice, SPDX tags, Update URI: false and GitHub links restored.
 
 = 2.4.1 =
 * Accessibility of the settings screen: settings tables are no longer marked as layout tables, and every field has an associated label (SonarQube Cloud: Web:S5258, Web:InputWithoutLabelCheck).

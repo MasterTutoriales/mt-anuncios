@@ -1,16 +1,36 @@
 <?php
 /**
  * Plugin Name:       MT Anuncios
- * Plugin URI:        https://github.com/MasterTutoriales/mt-plugins
+ * Plugin URI:        https://github.com/MasterTutoriales/mt-anuncios
  * Description:       Coloca hasta tres anuncios de Google AdSense en cada entrada (antes del texto, a un porcentaje del texto y al final), de forma automática o con shortcodes, siempre con etiqueta, con espacio reservado y activación diferida. Permite elegir qué usuarios reciben anuncios y sirve el archivo ads.txt.
- * Version:           2.4.1
- * Author:            MasterTutoriales
+ * Version:           2.4.2
+ * Author:            Angel I. Matos Rivas
  * Author URI:        https://mastertutoriales.com/
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
+ * Update URI:        false
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Text Domain:       mt-anuncios
+ *
+ * SPDX-FileCopyrightText: 2026 Angel I. Matos Rivas <https://mastertutoriales.com>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * MT Anuncios - Anuncios de Google AdSense y archivo ads.txt para MasterTutoriales
+ * Copyright (C) 2026 Angel I. Matos Rivas <https://mastertutoriales.com>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -23,7 +43,7 @@ if ( ! class_exists( 'MT_Anuncios' ) ) :
 
 		const OPCION   = 'mt_anuncios';
 		const META_OFF = '_mt_anuncios_off';
-		const VERSION  = '2.4.1';
+		const VERSION  = '2.4.2';
 
 		/** Clave del público «visitantes sin sesión iniciada» (no es un rol de WordPress). */
 		const VISITANTE = 'mt_visitante';
@@ -882,7 +902,7 @@ if ( ! class_exists( 'MT_Anuncios' ) ) :
 			$nombre = self::OPCION;
 			?>
 <div class="wrap">
-	<?php mt_an_marca( 'MT Anuncios 2.4.1' ); ?>
+	<?php mt_an_marca( 'MT Anuncios 2.4.2' ); ?>
 	<h1>MT Anuncios</h1>
 	<p>Hasta tres anuncios de Google AdSense por entrada, siempre con etiqueta. También sirve el archivo /ads.txt (al final de esta página).</p>
 
@@ -1119,7 +1139,7 @@ if ( ! function_exists( 'mt_an_marca' ) ) {
 			</div>
 			<nav class="mt-marca__enlaces" aria-label="Enlaces de MasterTutoriales">
 				<a href="https://mastertutoriales.com/" target="_blank" rel="noopener">mastertutoriales.com</a>
-				<a href="https://github.com/MasterTutoriales/mt-plugins" target="_blank" rel="noopener">GitHub</a>
+				<a href="https://github.com/MasterTutoriales/mt-anuncios" target="_blank" rel="noopener">GitHub</a>
 			</nav>
 		</div>
 		<style>
@@ -1140,7 +1160,7 @@ add_filter(
 	function ( $enlaces, $archivo ) {
 		if ( plugin_basename( __FILE__ ) === $archivo ) {
 			$enlaces[] = '<a href="https://mastertutoriales.com/" target="_blank" rel="noopener">MasterTutoriales</a>';
-			$enlaces[] = '<a href="https://github.com/MasterTutoriales/mt-plugins" target="_blank" rel="noopener">GitHub</a>';
+			$enlaces[] = '<a href="https://github.com/MasterTutoriales/mt-anuncios" target="_blank" rel="noopener">GitHub</a>';
 		}
 		return $enlaces;
 	},
