@@ -1,36 +1,16 @@
 <?php
 /**
  * Plugin Name:       MT Anuncios
- * Plugin URI:        https://github.com/MasterTutoriales/mt-anuncios
+ * Plugin URI:        https://github.com/MasterTutoriales/mt-plugins
  * Description:       Coloca hasta tres anuncios de Google AdSense en cada entrada (antes del texto, a un porcentaje del texto y al final), de forma automática o con shortcodes, siempre con etiqueta, con espacio reservado y activación diferida. Permite elegir qué usuarios reciben anuncios y sirve el archivo ads.txt.
  * Version:           2.4.1
- * Author:            Angel I. Matos Rivas
+ * Author:            MasterTutoriales
  * Author URI:        https://mastertutoriales.com/
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
- * Update URI:        false
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Text Domain:       mt-anuncios
- *
- * SPDX-FileCopyrightText: 2026 Angel I. Matos Rivas <https://mastertutoriales.com>
- * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * MT Anuncios - Anuncios de Google AdSense y archivo ads.txt para MasterTutoriales
- * Copyright (C) 2026 Angel I. Matos Rivas <https://mastertutoriales.com>
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -870,23 +850,24 @@ if ( ! class_exists( 'MT_Anuncios' ) ) :
 			);
 		}
 
-		private function campo_numero( $clave, $min, $max, $sufijo = '' ) {
+		private function campo_numero( $clave, $min, $max, $sufijo = '', $prefijo = '' ) {
 			$o = $this->opciones();
 			printf(
-				'<input type="number" class="small-text" name="%1$s[%2$s]" value="%3$d" min="%4$d" max="%5$d"> %6$s',
+				'<label for="mt-%2$s">%7$s<input id="mt-%2$s" type="number" class="small-text" name="%1$s[%2$s]" value="%3$d" min="%4$d" max="%5$d"> %6$s</label>',
 				esc_attr( self::OPCION ),
 				esc_attr( $clave ),
 				(int) $o[ $clave ],
 				(int) $min,
 				(int) $max,
-				esc_html( $sufijo )
+				esc_html( $sufijo ),
+				'' === $prefijo ? '' : esc_html( $prefijo ) . ' '
 			);
 		}
 
 		private function campo_bloque( $clave ) {
 			$o = $this->opciones();
 			printf(
-				'<input type="text" class="regular-text" inputmode="numeric" name="%1$s[%2$s]" value="%3$s" placeholder="1234567890">',
+				'<label for="mt-%2$s">Número del bloque (data-ad-slot) <input id="mt-%2$s" type="text" class="regular-text" inputmode="numeric" name="%1$s[%2$s]" value="%3$s" placeholder="1234567890"></label>',
 				esc_attr( self::OPCION ),
 				esc_attr( $clave ),
 				esc_attr( $o[ $clave ] )
@@ -909,7 +890,7 @@ if ( ! class_exists( 'MT_Anuncios' ) ) :
 		<?php settings_fields( 'mt_anuncios_grupo' ); ?>
 
 		<h2 class="title">General</h2>
-		<table class="form-table" role="presentation">
+		<table class="form-table">
 			<tr>
 				<th scope="row">Estado</th>
 				<td><?php $this->campo_casilla( 'activo', 'Mostrar los anuncios en el sitio' ); ?></td>
@@ -943,7 +924,7 @@ if ( ! class_exists( 'MT_Anuncios' ) ) :
 
 		<h2 class="title">Quién recibe anuncios</h2>
 		<p>Solo se cargan anuncios reales para los públicos marcados. Con sesión iniciada, deben estar marcados todos los roles del usuario. Nunca hagas clic en tus propios anuncios.</p>
-		<table class="form-table" role="presentation">
+		<table class="form-table">
 			<tr>
 				<th scope="row">Públicos</th>
 				<td>
@@ -966,7 +947,7 @@ if ( ! class_exists( 'MT_Anuncios' ) ) :
 
 		<h2 class="title">Posiciones</h2>
 		<p>Crea en AdSense tres bloques de tipo «Display» adaptable y pega aquí el número de cada uno (<code>data-ad-slot</code>). Una posición sin número no se muestra, ni automática ni con shortcode.</p>
-		<table class="form-table" role="presentation">
+		<table class="form-table">
 			<tr>
 				<th scope="row">1. Antes del texto</th>
 				<td>
@@ -979,7 +960,7 @@ if ( ! class_exists( 'MT_Anuncios' ) ) :
 				<td>
 					<?php $this->campo_casilla( 'p2_activo', 'Inserción automática' ); ?><br>
 					<?php $this->campo_bloque( 'p2_bloque' ); ?><br>
-					Hacia el <?php $this->campo_numero( 'p2_porcentaje', 10, 60, '% del texto' ); ?>
+					<?php $this->campo_numero( 'p2_porcentaje', 10, 60, '% del texto', 'Hacia el' ); ?>
 					<p class="description">Se coloca en el hueco válido más cercano: siempre después de un párrafo y nunca pegado a listas, tablas, imágenes, botones o formularios.</p>
 				</td>
 			</tr>
@@ -993,7 +974,7 @@ if ( ! class_exists( 'MT_Anuncios' ) ) :
 		</table>
 
 		<h2 class="title">Shortcodes</h2>
-		<table class="form-table" role="presentation">
+		<table class="form-table">
 			<tr>
 				<th scope="row">Shortcodes</th>
 				<td>
@@ -1010,7 +991,7 @@ En la portada se colocan en la plantilla de inicio y no se insertan anuncios aut
 		</table>
 
 		<h2 class="title">Reglas de seguridad</h2>
-		<table class="form-table" role="presentation">
+		<table class="form-table">
 			<tr>
 				<th scope="row">Entradas sin anuncios</th>
 				<td><?php $this->campo_numero( 'min_palabras', 0, 2000, 'palabras como mínimo para mostrar anuncios' ); ?></td>
@@ -1018,8 +999,9 @@ En la portada se colocan en la plantilla de inicio y no se insertan anuncios aut
 			<tr>
 				<th scope="row">Entradas cortas</th>
 				<td>
-					Con menos de <?php $this->campo_numero( 'min_palabras_medio', 0, 5000, 'palabras se muestra un solo anuncio:' ); ?>
-					<select name="<?php echo esc_attr( $nombre ); ?>[corto_posicion]">
+					<?php $this->campo_numero( 'min_palabras_medio', 0, 5000, 'palabras se muestra un solo anuncio:', 'Con menos de' ); ?>
+					<label for="mt-corto-posicion" class="screen-reader-text">Posición del único anuncio en las entradas cortas</label>
+					<select id="mt-corto-posicion" name="<?php echo esc_attr( $nombre ); ?>[corto_posicion]">
 						<option value="final" <?php selected( $o['corto_posicion'], 'final' ); ?>>al final del texto</option>
 						<option value="antes" <?php selected( $o['corto_posicion'], 'antes' ); ?>>antes del texto</option>
 					</select>
@@ -1032,14 +1014,14 @@ En la portada se colocan en la plantilla de inicio y no se insertan anuncios aut
 			<tr>
 				<th scope="row">Espacio reservado</th>
 				<td>
-					Móvil <?php $this->campo_numero( 'alto_movil', 0, 600, 'px' ); ?> &nbsp; Escritorio <?php $this->campo_numero( 'alto_escritorio', 0, 600, 'px' ); ?>
+					<?php $this->campo_numero( 'alto_movil', 0, 600, 'px', 'Móvil' ); ?> &nbsp; <?php $this->campo_numero( 'alto_escritorio', 0, 600, 'px', 'Escritorio' ); ?>
 					<p class="description">Altura que se guarda antes de que cargue el anuncio, para que la página no dé saltos.</p>
 				</td>
 			</tr>
 		</table>
 
 		<h2 class="title">Dónde se muestran</h2>
-		<table class="form-table" role="presentation">
+		<table class="form-table">
 			<tr>
 				<th scope="row">Tipos de contenido</th>
 				<td>
@@ -1070,7 +1052,7 @@ En la portada se colocan en la plantilla de inicio y no se insertan anuncios aut
 		</table>
 
 		<h2 class="title">ads.txt</h2>
-		<table class="form-table" role="presentation">
+		<table class="form-table">
 			<tr>
 				<th scope="row">Estado</th>
 				<td>
@@ -1093,7 +1075,7 @@ En la portada se colocan en la plantilla de inicio y no se insertan anuncios aut
 		</table>
 
 		<h2 class="title">Desinstalación</h2>
-		<table class="form-table" role="presentation">
+		<table class="form-table">
 			<tr>
 				<th scope="row">Datos del plugin</th>
 				<td>
@@ -1137,7 +1119,7 @@ if ( ! function_exists( 'mt_an_marca' ) ) {
 			</div>
 			<nav class="mt-marca__enlaces" aria-label="Enlaces de MasterTutoriales">
 				<a href="https://mastertutoriales.com/" target="_blank" rel="noopener">mastertutoriales.com</a>
-				<a href="https://github.com/MasterTutoriales/mt-anuncios" target="_blank" rel="noopener">GitHub</a>
+				<a href="https://github.com/MasterTutoriales/mt-plugins" target="_blank" rel="noopener">GitHub</a>
 			</nav>
 		</div>
 		<style>
@@ -1158,7 +1140,7 @@ add_filter(
 	function ( $enlaces, $archivo ) {
 		if ( plugin_basename( __FILE__ ) === $archivo ) {
 			$enlaces[] = '<a href="https://mastertutoriales.com/" target="_blank" rel="noopener">MasterTutoriales</a>';
-			$enlaces[] = '<a href="https://github.com/MasterTutoriales/mt-anuncios" target="_blank" rel="noopener">GitHub</a>';
+			$enlaces[] = '<a href="https://github.com/MasterTutoriales/mt-plugins" target="_blank" rel="noopener">GitHub</a>';
 		}
 		return $enlaces;
 	},

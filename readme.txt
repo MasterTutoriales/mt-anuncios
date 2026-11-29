@@ -1,5 +1,5 @@
 === MT Anuncios ===
-Tags: adsense, ads, ads.txt, advertising
+Tags: adsense, ads, ads.txt, shortcode, advertising
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -7,50 +7,58 @@ Stable tag: 2.4.1
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Up to three Google AdSense ads per post, always labelled, with reserved space and lazy activation. Also serves /ads.txt.
+Places up to three labelled Google AdSense units in each post, automatically or with shortcodes, and serves the site's ads.txt file.
 
 == Description ==
 
-* Three positions: before the text, inside the text (at a chosen percentage, only after a paragraph and never next to lists, tables, images, buttons or forms) and at the end.
-* Automatic insertion or shortcodes: [mt_anuncio_antes], [mt_anuncio_medio], [mt_anuncio_final]. On the home page, only shortcodes placed in the template.
-* Every ad carries the label "Anuncios" or "Enlaces patrocinados", the only two labels Google allows.
-* Space is reserved before the ad loads, so the page does not jump. Ads below the screen are activated only when they come close (lazy loading).
-* Choose who receives ads: visitors without a session and each user role. People who manage the site should not generate their own impressions or clicks.
-* Exclusions by post, category and a checkbox in the editor of each post.
-* /ads.txt: the AdSense line is generated from the publisher ID; the rest is edited in the settings. While the Ads.txt Manager plugin is active, MT Anuncios does not serve the file.
+MT Anuncios is the advertising plugin of MasterTutoriales. It places up to three Google AdSense units in each post: before the text, at a chosen point of the text and at the end. Every unit carries a visible label, has reserved space to avoid layout shifts and is only activated when it approaches the screen.
+
+Features:
+
+* Automatic insertion in the selected post types, with a minimum word count for each position.
+* Shortcodes for manual placement: [mt_anuncio_antes], [mt_anuncio_medio] and [mt_anuncio_final]. Where a shortcode is used, that position is not inserted automatically. Each shortcode works once per page.
+* Optional ad units on the front page, placed with the shortcodes in the front page template.
+* Audience control: one checkbox for logged-out visitors and one for each user role. Logged-in users only receive ads when all of their roles are allowed. Users who do not receive ads can see a placeholder instead.
+* Per-post "No ads" checkbox and lists of excluded categories and post IDs.
+* Serves /ads.txt as plain text. The AdSense line is generated from the publisher ID; any other line is edited in the settings.
+* Optional removal of all plugin data when the plugin is deleted.
 
 == External services ==
 
-This plugin loads Google AdSense to show ads.
+This plugin loads Google AdSense on the public pages where ads are shown, so that Google can display advertising.
 
-* Service: Google AdSense, script https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js
-* When: on posts (and on the home page, only if ad shortcodes are used) for visitors whose role receives ads, when an ad position is shown.
-* Data: the visitor's browser connects to Google, which receives the page address, IP address, browser data and cookies according to the visitor's consent choices.
-* Terms: https://www.google.com/adsense/new/localized-terms
-* Privacy: https://policies.google.com/privacy
+* What is sent: the visitor's browser requests the AdSense script and ad units from Google servers (pagead2.googlesyndication.com and related Google domains). Google receives the usual browser data, such as IP address, user agent and the page URL, and may use cookies according to the visitor's consent choices.
+* When: only on pages where an ad unit is shown and only for the audiences selected in the settings.
+* Service provider: Google LLC. Terms: https://policies.google.com/terms Privacy policy: https://policies.google.com/privacy
 
 == Installation ==
 
 1. Plugins > Add New > Upload Plugin > choose mt-anuncios.zip > Activate.
-2. Settings > MT Anuncios: publisher ID, ad unit numbers and positions.
+2. Settings > MT Anuncios: enter the publisher ID and the slot number of each ad unit, then save.
 
 == Uninstall ==
 
-By default, deleting the plugin keeps its settings. To delete everything, tick "Al eliminar el plugin, borrar todos sus datos" at the end of the settings page and save before deleting the plugin. This removes the settings and the per-post "no ads" marks. Deactivating or updating the plugin never deletes data.
+By default, deleting the plugin keeps its settings for a future reinstall. To delete every trace, tick "Al eliminar el plugin, borrar todos sus datos" at the end of the settings page before deleting the plugin. This removes the settings (including the ads.txt content) and the per-post "No ads" checkbox. Deactivating or updating the plugin never deletes data.
 
 == Changelog ==
 
 = 2.4.1 =
-* Full GPL-3.0-or-later notice and SPDX tags in every file; Update URI: false.
-* GitHub links now point to the plugin repository.
+* Accessibility of the settings screen: settings tables are no longer marked as layout tables, and every field has an associated label (SonarQube Cloud: Web:S5258, Web:InputWithoutLabelCheck).
 
 = 2.4.0 =
-* New "Desinstalación" setting: optionally delete all settings and post marks when the plugin is deleted.
-* Readme for Plugin Check.
+* New "Desinstalación" setting: optionally delete all plugin data when the plugin is deleted.
+* Readme in English with "Tested up to" and an "External services" section (Plugin Check).
 
 = 2.3.0 =
 * MasterTutoriales header (logo, website and GitHub) on the settings screen and links in the plugin list.
 * Licence GPL-3.0-or-later.
 
 = 2.2.0 =
-* Serves /ads.txt with the AdSense line generated from the publisher ID.
+* Serves /ads.txt: the AdSense line is generated from the publisher ID; the other lines are edited in the settings.
+
+= 2.0.0 =
+* New shortcodes [mt_anuncio_antes], [mt_anuncio_medio] and [mt_anuncio_final].
+* New "Quién recibe anuncios" section with one checkbox per audience and role.
+
+= 1.0.0 =
+* First version.
