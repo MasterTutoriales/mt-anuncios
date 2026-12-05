@@ -7,7 +7,7 @@
 [![Seguridad (SonarQube Cloud)](https://sonarcloud.io/api/project_badges/measure?project=MasterTutoriales_mt-anuncios&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=MasterTutoriales_mt-anuncios)
 [![Último cambio](https://img.shields.io/github/last-commit/MasterTutoriales/mt-anuncios)](https://github.com/MasterTutoriales/mt-anuncios/commits/main)
 
-Plugin de WordPress de [MasterTutoriales](https://mastertutoriales.com). Versión **2.4.2**.
+Plugin de WordPress de [MasterTutoriales](https://mastertutoriales.com). Versión **2.5.1**.
 
 Coloca hasta tres anuncios de Google AdSense en cada entrada (antes del texto, dentro del texto y al final), siempre con etiqueta, con espacio reservado y carga diferida. Permite elegir qué usuarios reciben anuncios y sirve el archivo `/ads.txt`.
 
@@ -37,7 +37,7 @@ gpg --import KEYS.asc
 gpg --fingerprint 1CDD55123BB2AF6FDF5DEF40984AFB5D59158993
 
 # 2. Comprueba la firma del .zip
-gpg --verify mt-anuncios-2.4.2.zip.asc mt-anuncios-2.4.2.zip
+gpg --verify mt-anuncios-2.5.1.zip.asc mt-anuncios-2.5.1.zip
 
 # 3. Comprueba las sumas de control (gpg verifica la firma y extrae la lista)
 gpg --output SHA256SUMS --decrypt SHA256SUMS.asc

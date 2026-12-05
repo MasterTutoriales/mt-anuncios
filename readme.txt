@@ -3,7 +3,7 @@ Tags: adsense, ads, ads.txt, shortcode, advertising
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.4.2
+Stable tag: 2.5.1
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -41,6 +41,15 @@ This plugin loads Google AdSense on the public pages where ads are shown, so tha
 By default, deleting the plugin keeps its settings for a future reinstall. To delete every trace, tick "Al eliminar el plugin, borrar todos sus datos" at the end of the settings page before deleting the plugin. This removes the settings (including the ads.txt content) and the per-post "No ads" checkbox. Deactivating or updating the plugin never deletes data.
 
 == Changelog ==
+
+= 2.5.1 =
+* Import: only known settings with the expected type (list or single value) are read from the file; anything else is ignored, so a malformed file cannot cause PHP warnings.
+* GitHub links point to the shared repository: https://github.com/MasterTutoriales/mt-plugins
+* LICENSE file included in the zip.
+
+= 2.5.0 =
+* Export and import settings as a JSON file (Ajustes › MT Anuncios › Exportar e importar ajustes). Imported values go through the same validation as the settings form.
+* The version shown on the settings screen now comes from the plugin constant.
 
 = 2.4.2 =
 * Code quality fixes from SonarQube Cloud (no security issues).

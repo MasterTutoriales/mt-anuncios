@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:       MT Anuncios
- * Plugin URI:        https://github.com/MasterTutoriales/mt-anuncios
+ * Plugin URI:        https://github.com/MasterTutoriales/mt-plugins
  * Description:       Coloca hasta tres anuncios de Google AdSense en cada entrada (antes del texto, a un porcentaje del texto y al final), de forma automática o con shortcodes, siempre con etiqueta, con espacio reservado y activación diferida. Permite elegir qué usuarios reciben anuncios y sirve el archivo ads.txt.
- * Version:           2.4.2
+ * Version:           2.5.1
  * Author:            Angel I. Matos Rivas
  * Author URI:        https://mastertutoriales.com/
  * License:           GPL-3.0-or-later
@@ -43,7 +43,7 @@ if ( ! class_exists( 'MT_Anuncios' ) ) :
 
 		const OPCION   = 'mt_anuncios';
 		const META_OFF = '_mt_anuncios_off';
-		const VERSION  = '2.4.2';
+		const VERSION  = '2.5.1';
 
 		/** Clave del público «visitantes sin sesión iniciada» (no es un rol de WordPress). */
 		const VISITANTE = 'mt_visitante';
@@ -902,7 +902,7 @@ if ( ! class_exists( 'MT_Anuncios' ) ) :
 			$nombre = self::OPCION;
 			?>
 <div class="wrap">
-	<?php mt_an_marca( 'MT Anuncios 2.4.2' ); ?>
+	<?php mt_an_marca( 'MT Anuncios ' . self::VERSION ); ?>
 	<h1>MT Anuncios</h1>
 	<p>Hasta tres anuncios de Google AdSense por entrada, siempre con etiqueta. También sirve el archivo /ads.txt (al final de esta página).</p>
 
@@ -1107,6 +1107,8 @@ En la portada se colocan en la plantilla de inicio y no se insertan anuncios aut
 
 		<?php submit_button( 'Guardar cambios' ); ?>
 	</form>
+
+	<?php mt_an_seccion_json(); ?>
 </div>
 			<?php
 		}
@@ -1139,7 +1141,7 @@ if ( ! function_exists( 'mt_an_marca' ) ) {
 			</div>
 			<nav class="mt-marca__enlaces" aria-label="Enlaces de MasterTutoriales">
 				<a href="https://mastertutoriales.com/" target="_blank" rel="noopener">mastertutoriales.com</a>
-				<a href="https://github.com/MasterTutoriales/mt-anuncios" target="_blank" rel="noopener">GitHub</a>
+				<a href="https://github.com/MasterTutoriales/mt-plugins" target="_blank" rel="noopener">GitHub</a>
 			</nav>
 		</div>
 		<style>
@@ -1160,10 +1162,130 @@ add_filter(
 	function ( $enlaces, $archivo ) {
 		if ( plugin_basename( __FILE__ ) === $archivo ) {
 			$enlaces[] = '<a href="https://mastertutoriales.com/" target="_blank" rel="noopener">MasterTutoriales</a>';
-			$enlaces[] = '<a href="https://github.com/MasterTutoriales/mt-anuncios" target="_blank" rel="noopener">GitHub</a>';
+			$enlaces[] = '<a href="https://github.com/MasterTutoriales/mt-plugins" target="_blank" rel="noopener">GitHub</a>';
 		}
 		return $enlaces;
 	},
 	10,
 	2
 );
+
+/* -------------------------------------------------------------------------
+ * Exportar e importar los ajustes en un archivo JSON.
+ * ---------------------------------------------------------------------- */
+
+add_action( 'admin_post_mt_an_exportar', 'mt_an_exportar' );
+add_action( 'admin_post_mt_an_importar', 'mt_an_importar' );
+
+/** Descarga los ajustes del plugin como archivo JSON. */
+function mt_an_exportar() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( 'No autorizado', 403 );
+	}
+	check_admin_referer( 'mt_an_exportar' );
+	$datos = array(
+		'plugin'    => 'mt-anuncios',
+		'version'   => MT_Anuncios::VERSION,
+		'exportado' => gmdate( 'c' ),
+		'sitio'     => (string) wp_parse_url( home_url(), PHP_URL_HOST ),
+		'ajustes'   => mt_an_ajustes_exportables(),
+	);
+	nocache_headers();
+	header( 'Content-Type: application/json; charset=utf-8' );
+	header( 'Content-Disposition: attachment; filename="mt-anuncios-ajustes-' . gmdate( 'Y-m-d' ) . '.json"' );
+	header( 'X-Content-Type-Options: nosniff' );
+	echo wp_json_encode( $datos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON descargado como archivo adjunto.
+	exit;
+}
+
+/** Lee un archivo JSON exportado por este plugin y aplica sus ajustes (siempre saneados). */
+function mt_an_importar() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( 'No autorizado', 403 );
+	}
+	check_admin_referer( 'mt_an_importar' );
+	$error   = '';
+	$archivo = isset( $_FILES['mt_an_archivo'] ) && is_array( $_FILES['mt_an_archivo'] ) ? $_FILES['mt_an_archivo'] : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Solo se lee el archivo temporal; su contenido se valida abajo.
+	$tmp     = isset( $archivo['tmp_name'] ) ? (string) $archivo['tmp_name'] : '';
+
+	if ( '' === $tmp || ! isset( $archivo['error'] ) || UPLOAD_ERR_OK !== (int) $archivo['error'] || ! is_uploaded_file( $tmp ) ) {
+		$error = 'No se ha recibido ningún archivo.';
+	} elseif ( (int) $archivo['size'] > 1048576 ) {
+		$error = 'El archivo es demasiado grande (máximo 1 MB).';
+	} else {
+		$json = json_decode( (string) file_get_contents( $tmp ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Archivo temporal de la subida.
+		if ( ! is_array( $json ) || ! isset( $json['plugin'], $json['ajustes'] ) || ! is_array( $json['ajustes'] ) ) {
+			$error = 'El archivo no es una exportación válida de MT Anuncios.';
+		} elseif ( 'mt-anuncios' !== $json['plugin'] ) {
+			$error = 'Este archivo es de otro plugin (' . sanitize_key( (string) $json['plugin'] ) . '), no de MT Anuncios.';
+		} else {
+			$error = (string) mt_an_ajustes_importar( $json['ajustes'] );
+		}
+	}
+
+	set_transient(
+		'mt_an_json_aviso_' . get_current_user_id(),
+		'' === $error ? array( 'success', 'Ajustes importados. Revísalos antes de seguir.' ) : array( 'error', $error ),
+		120
+	);
+	wp_safe_redirect( admin_url( 'options-general.php?page=mt-anuncios' ) . '#mt_an-json' );
+	exit;
+}
+
+/** Sección «Exportar e importar ajustes» de la pantalla de ajustes (fuera de otros formularios). */
+function mt_an_seccion_json() {
+	$aviso = get_transient( 'mt_an_json_aviso_' . get_current_user_id() );
+	delete_transient( 'mt_an_json_aviso_' . get_current_user_id() );
+	?>
+	<h2 class="title" id="mt_an-json">Exportar e importar ajustes</h2>
+	<?php if ( is_array( $aviso ) && 2 === count( $aviso ) ) : ?>
+		<div class="notice notice-<?php echo 'success' === $aviso[0] ? 'success' : 'error'; ?> inline"><p><?php echo esc_html( $aviso[1] ); ?></p></div>
+	<?php endif; ?>
+	<p>Guarda una copia de los ajustes en un archivo <code>.json</code> o cárgala en otro sitio. Incluye todos los ajustes de esta página, también el contenido de ads.txt.</p>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline-block;margin-right:16px">
+		<?php wp_nonce_field( 'mt_an_exportar' ); ?>
+		<input type="hidden" name="action" value="mt_an_exportar">
+		<button type="submit" class="button">Descargar ajustes (.json)</button>
+	</form>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" style="display:inline-block" onsubmit="return confirm('Los ajustes actuales se sustituirán por los del archivo. ¿Seguir?');">
+		<?php wp_nonce_field( 'mt_an_importar' ); ?>
+		<input type="hidden" name="action" value="mt_an_importar">
+		<label for="mt_an-archivo" class="screen-reader-text">Archivo de ajustes</label>
+		<input id="mt_an-archivo" type="file" name="mt_an_archivo" accept=".json,application/json" required>
+		<button type="submit" class="button">Importar</button>
+	</form>
+	<p class="description">Solo se aceptan archivos exportados por MT Anuncios (máximo 1 MB). Todo se vuelve a validar al importar, como si lo guardaras a mano.</p>
+	<?php
+}
+
+/** Ajustes que se exportan: todos (no hay datos secretos). */
+function mt_an_ajustes_exportables() {
+	$o = get_option( MT_Anuncios::OPCION, array() );
+	return wp_parse_args( is_array( $o ) ? $o : array(), MT_Anuncios::predeterminadas() );
+}
+
+/**
+ * Aplica los ajustes importados. update_option() los pasa por MT_Anuncios::sanear(),
+ * registrado con register_setting(), igual que al guardar el formulario.
+ *
+ * @param array $datos Ajustes del archivo.
+ * @return string Error o ''.
+ */
+function mt_an_ajustes_importar( $datos ) {
+	if ( ! has_filter( 'sanitize_option_' . MT_Anuncios::OPCION ) ) {
+		return 'No se han podido validar los ajustes: no se ha importado nada.';
+	}
+	// Solo las claves conocidas y con el tipo esperado (lista o valor simple); el resto se ignora.
+	$pre    = MT_Anuncios::predeterminadas();
+	$limpio = array();
+	foreach ( $pre as $clave => $valor ) {
+		if ( ! array_key_exists( $clave, $datos ) ) {
+			continue;
+		}
+		if ( is_array( $valor ) ? is_array( $datos[ $clave ] ) : is_scalar( $datos[ $clave ] ) ) {
+			$limpio[ $clave ] = is_array( $valor ) ? $datos[ $clave ] : wp_slash( (string) $datos[ $clave ] );
+		}
+	}
+	update_option( MT_Anuncios::OPCION, wp_parse_args( $limpio, $pre ) );
+	return '';
+}
