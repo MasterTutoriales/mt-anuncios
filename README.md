@@ -8,9 +8,9 @@
 [![Semgrep: análisis en cada commit](https://img.shields.io/badge/Semgrep-an%C3%A1lisis%20en%20cada%20commit-2D9C6F?logo=semgrep&logoColor=white)](https://semgrep.dev/)
 [![Último cambio](https://img.shields.io/github/last-commit/MasterTutoriales/mt-anuncios)](https://github.com/MasterTutoriales/mt-anuncios/commits/main)
 
-Plugin de WordPress de [MasterTutoriales](https://mastertutoriales.com). Versión **2.5.1**.
+Plugin de WordPress de [MasterTutoriales](https://mastertutoriales.com). Versión **2.7.0**.
 
-Coloca hasta tres anuncios de Google AdSense en cada entrada (antes del texto, dentro del texto y al final), siempre con etiqueta, con espacio reservado y carga diferida. Permite elegir qué usuarios reciben anuncios y sirve el archivo `/ads.txt`.
+Coloca anuncios de Google AdSense en cada entrada (antes del texto, en uno o dos puntos del texto, al final, un bloque Multiplex después del artículo, un anuncio fijo en la barra lateral y una barra fija en la parte inferior), de forma automática o con shortcodes, siempre con etiqueta, con espacio reservado y activación diferida. Permite elegir qué usuarios reciben anuncios y sirve el archivo `/ads.txt`.
 
 Ajustes: **Ajustes › MT Anuncios**.
 
@@ -38,7 +38,7 @@ gpg --import KEYS.asc
 gpg --fingerprint 1CDD55123BB2AF6FDF5DEF40984AFB5D59158993
 
 # 2. Comprueba la firma del .zip
-gpg --verify mt-anuncios-2.5.1.zip.asc mt-anuncios-2.5.1.zip
+gpg --verify mt-anuncios-2.7.0.zip.asc mt-anuncios-2.7.0.zip
 
 # 3. Comprueba las sumas de control (gpg verifica la firma y extrae la lista)
 gpg --output SHA256SUMS --decrypt SHA256SUMS.asc
